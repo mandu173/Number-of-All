@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Chandra | Private Vault</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --secondary: #ff0055;
+            --dark: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Matrix Background Effect Canvas */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        /* Digital Clock */
+        #clock {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-shadow: 0 0 5px var(--primary);
+        }
+
+        header {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            background: linear-gradient(to right, #00ffcc, #0077ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0,255,204,0.5));
+        }
+
+        .status-bar {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        /* The Cyber Card */
+        .cyber-card {
+            background: rgba(20, 20, 20, 0.9);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px var(--primary);
+            padding: 40px;
+            border-radius: 5px;
+            width: 320px;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: var(--primary);
+            outline: none;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .btn-glitch {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            border: none;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-glitch:hover {
+            background: white;
+            box-shadow: 0 0 20px white;
+            transform: translateY(-3px);
+        }
+
+        /* Secret Data Styling */
+        #showData {
+            display: none;
+            width: 95%;
+            max-width: 800px;
+            margin-top: 30px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 255, 204, 0.05);
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+            text-align: left;
+        }
+
+        th { color: var(--primary); text-transform: uppercase; }
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+            border: 1px dashed var(--primary);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .insta-tag {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+    <div id="clock">00:00:00</div>
+
+    <header>
+        <h1>SYSTEM ACCESS</h1>
+        <div class="status-bar" id="typewriter">Waiting for authentication...</div>
+    </header>
+
+    <div id="loginBox" class="cyber-card">
+        <h2 style="color: var(--primary);">ENTER KEY</h2>
+        <input type="text" id="username" placeholder="USER ID">
+        <input type="password" id="password" placeholder="PASSWORD">
+        <button class="btn-glitch" onclick="checkLogin()">INITIALIZE</button>
+    </div>
+
+    <div id="showData">
+        <div class="cyber-card" style="width: auto; clip-path: none;">
+            <h2 style="color: var(--primary);">DECRYPTED DATABASE</h2>
+            <table>
+                <thead>
+                    <tr><th>Identity</th><th>Secret Frequency (Mobile)</th></tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Numbers will stay the same as your list -->
+                    <tr><td>Mandu Mandal</td><td>6207089944</td></tr>
+                    <tr><td>Sourabh Kumar</td><td>8521988418</td></tr>
+                    <tr><td>Arjun Kumar</td><td>9523440206</td></tr>
+                    <tr><td>Shivam Mandal</td><td>9570362268</td></tr>
+                    <tr><td>Prince Kumar</td><td>6200711822</td></tr>
+                    <tr><td>Jayram Bank</td><td>8210780541</td></tr>
+                    <tr><td>Raju Bank</td><td>8340779485</td></tr>
+                </tbody>
+            </table>
+
+            <div class="about-section">
+                <div style="text-align: left;">
+                    <h3 style="color: var(--primary);">Bio-Data</h3>
+                    <p>Alias: Mandu</p>
+                    <p>Level: 16</p>
+                    <p>Origin: Jharkhand</p>
+                </div>
+                <div style="text-align: left;">
+                    <h3 style="color: var(--primary);">Location</h3>
+                    <p>Sector: Malipalganjiya</p>
+                    <p>Post: Amlo</p>
+                    <a href="https://instagram.com/mk.chandra.007" class="insta-tag">@mk.chandra.007</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Matrix Effect
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        for (let i = 0; i < columns; i++) drops[i] = 1;
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px arial";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+
+        // 2. Real-time Clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+
+        // 3. Login Logic
+        function checkLogin() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+            
+            if(user === "mk.chandra.007" && pass === "mandu") {
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("showData").style.display = "block";
+                document.getElementById("typewriter").innerText = "ACCESS GRANTED. WELCOME MANIKCHANDRA.";
+            } else {
+                alert("ACCESS DENIED: Unauthorized Identity.");
+            }
+        }
+    </script>
+</body>
+</html>
